@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Watch Ad Earn$</title> <!-- App Title -->
+  <!-- Firebase scripts removed as per new strategy: no user data collection -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+    body { 
+      font-family: 'Poppins', sans-serif; 
+      background: linear-gradient(135deg, #1d2b34, #2c3e50); 
+      color: #ecf0f1; 
+      margin: 0; 
+      padding: 20px; 
+      min-height: 100vh; 
+      display: flex; 
+      flex-direction: column; 
+      justify-content: center; 
+      align-items: center; 
+    }
+    .container { 
+      width: 100%; 
+      max-width: 380px; 
+      background: rgba(44, 62, 80, 0.85); 
+      border-radius: 20px; 
+      padding: 25px; 
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+      text-align: center; 
+    }
+
+    .header h1 { margin: 0; font-size: 24px; font-weight: 700; color: #ecf0f1; } 
+    .header p { margin: 5px 0 0; font-size: 14px; color: #bdc3c7; }
+
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 25px 0; }
+    .stat-card { background: rgba(0,0,0,0.2); border-radius: 15px; padding: 20px; }
+    .label { font-size: 12px; color: #bdc3c7; margin-bottom: 8px; text-transform: uppercase; }
+    .value { font-size: 28px; font-weight: 700; color: #3498db; }
+
+    .action-button { 
+      width: 100%; 
+      padding: 18px; 
+      font-size: 18px; 
+      font-weight: 600; 
+      border: none; 
+      border-radius: 15px; 
+      color: #fff; 
+      cursor: pointer; 
+      margin-bottom: 15px; 
+      background: linear-gradient(90deg, #2ecc71, #27ae60); 
+      box-shadow: 0 5px 15px rgba(46,204,113,0.3); 
+      transition: all .3s ease; 
+    }
+    .action-button:disabled { background: #7f8c8d; box-shadow: none; cursor: not-allowed; }
+    .action-button:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
+
+    .future-message { font-size: 16px; color: #bdc3c7; margin-top: 20px; line-height: 1.5; font-weight: 600; }
+    .footer-note { margin-top: 30px; font-size: 12px; color: #bdc3c7; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Watch Ad Earn$</h1> <!-- App Name -->
+      <p>Watch ads and earn points.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="label">Ads Watched</div><div class="value" id="adCount">0</div></div>
+      <div class="stat-card"><div class="label">Points Earned</div><div class="value" id="pointCount">0</div></div> 
+    </div>
+
+    <button class="action-button" id="watchAdBtn" onclick="watchAd()">📺 Watch Ad</button>
+    <p id="messageBox"></p> <!-- Message box for ad status -->
+
+    <p class="future-message">
+        New features and surprises are coming soon in future updates!
+    </p>
+
+    <div class="footer-note">
+      <p>No personal data is collected by this app directly.</p>
+    </div>
+  </div>
+
+  <script>
+    // --- AdMob Rewarded Ad Unit ID (for App Creator 24's integration) ---
+    const rewardedAdUnitId = "ca-app-pub-1297930471801325/7488844213"; 
+    // ---
+
+    // Dashboard Elements
+    const adCountEl = document.getElementById('adCount');
+    const pointCountEl = document.getElementById('pointCount'); 
+    const watchAdBtn = document.getElementById('watchAdBtn');
+    const messageBox = document.getElementById('messageBox'); // Message box element
+
+    let adsWatched = parseInt(localStorage.getItem('adsWatched') || '0'); // Store in Local Storage
+    let pointsEarned = parseInt(localStorage.getItem('pointsEarned') || '0'); // Store in Local Storage
+
+    // --- UI Initialization on Load ---
+    window.onload = function() {
+        updateDashboard();
+    };
+
+    // --- Dashboard UI Update Function ---
+    function updateDashboard() {
+        adCountEl.innerText = adsWatched;
+        pointCountEl.innerText = pointsEarned;
+        localStorage.setItem('adsWatched', adsWatched.toString());
+        localStorage.setItem('pointsEarned', pointsEarned.toString());
+    }
+
+    // --- AD WATCHING FUNCTIONALITY ---
+    function watchAd() {
+        watchAdBtn.disabled = true; 
+        watchAdBtn.innerText = "Loading Ad..."; 
+        messageBox.innerText = "Ad is loading. Please wait..."; // Update message box
+
+        // --- IMPORTANT: REAL ADS INTEGRATION REQUIRED ---
+        // This is the CRITICAL part. YOU MUST REPLACE THE SIMULATION BELOW 
+        // WITH APP CREATOR 24'S BUILT-IN GOOGLE ADMOB REWARDED VIDEO ADS FUNCTION CALL.
+        // Consult App Creator 24's documentation or support for the correct JavaScript function.
+        //
+        // Example of a hypothetical App Creator 24 function call (CHECK APP CREATOR 24 DOCS FOR CORRECT FUNCTION):
+        if (typeof App !== 'undefined' && typeof App.showRewardedAd === 'function') { // Check if App Creator 24's function exists
+            App.showRewardedAd({ // App Creator 24's function to show rewarded ad
+                adUnitId: rewardedAdUnitId, // Pass your Ad Unit ID
+                onRewarded: function() { // Callback for successful ad watch
+                    adsWatched += 1;
+                    pointsEarned += 100; // Example: 100 points per ad
+                    updateDashboard();
+                    messageBox.innerText = "✅ Ad watched successfully! Points added."; 
+                    watchAdBtn.disabled = false; 
+                    watchAdBtn.innerText = "📺 Watch Ad";
+                },
+                onSkipped: function() { // Callback if ad is skipped
+                    messageBox.innerText = "Ad skipped. Please watch the full ad to earn points."; 
+                    watchAdBtn.disabled = false; 
+                    watchAdBtn.innerText = "📺 Watch Ad";
+                },
+                onFailed: function(error) { // Callback if ad fails to load/show
+                    messageBox.innerText = "Ad failed to load or an error occurred. Please try again."; 
+                    console.error("Rewarded Ad Failed:", error); // Log error for debugging
+                    watchAdBtn.disabled = false; 
+                    watchAdBtn.innerText = "📺 Watch Ad";
+                }
+            });
+        } else {
+            // --- Fallback: Simulation if App Creator 24's direct ad function is NOT found ---
+            console.warn("App Creator 24 ad display function not found. Simulating ad watch.");
+            messageBox.innerText = "Simulating ad. Real ads will appear after integration."; 
+            setTimeout(() => {
+                adsWatched += 1;
+                pointsEarned += 100; // Example: 100 points per ad
+                updateDashboard();
+                messageBox.innerText = "✅ Ad simulated successfully! Points added."; 
+                watchAdBtn.disabled = false; 
+                watchAdBtn.innerText = "📺 Watch Ad";
+            }, 3000); // Simulate 3 seconds ad
+        }
+    }
+  </script>
+</body>
+</html>
